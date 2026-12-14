@@ -58,7 +58,7 @@ button:disabled{opacity:.5;cursor:default}
   <div class="dw"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
   <div class="dg" id="dg"></div>
   <details class="ms" id="ms"><summary id="msum"></summary><table class="pt"><tbody id="pt"></tbody></table></details>
-  <div class="tools"><button id="icsm">이번 달 전부 달력에 넣기</button><button id="bk">기록을 파일로 저장</button><button id="pst">복사한 기록 붙여넣기</button><label class="lb">저장한 파일 열기<input type="file" id="rs" accept=".json,application/json" hidden></label></div>
+  <div class="tools"><button id="icsm">달력에 일정추가</button><button id="bk">저장하기</button><label class="lb">불러오기<input type="file" id="rs" accept=".json,application/json" hidden></label></div>
   <div class="st" id="sync">이 브라우저에 자동 저장돼요</div>
 </section>
 
@@ -363,7 +363,7 @@ $('icsm').onclick=()=>{
 };
 
 /* ---------- 백업 ---------- */
-$('bk').onclick=()=>{download(`근무기록-${ymd(new Date())}.json`,JSON.stringify({app:'workhour',v:1,days},null,1),'application/json');say('파일로 저장됨')};
+$('bk').onclick=()=>{download(`근무기록-${ymd(new Date())}.json`,JSON.stringify({app:'workhour',v:1,days},null,1),'application/json');say('저장됨')};
 function restore(txt){
   try{
     const j=JSON.parse(txt);const src=j&&j.days&&typeof j.days==='object'?j.days:j;
@@ -372,7 +372,6 @@ function restore(txt){
     saveLocal();selectDay(cur);say(`${n}일치 기록을 가져왔어요`);
   }catch(e){say('기록 파일이 아니에요')}
 }
-$('pst').onclick=async()=>{try{restore(await navigator.clipboard.readText())}catch(e){say('붙여넣기가 막혔어요')}};
 $('rs').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(f)restore(await f.text())};
 
 /* ---------- 시작 ---------- */
