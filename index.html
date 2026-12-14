@@ -51,7 +51,8 @@ button:disabled{opacity:.5;cursor:default}
 .pt td:nth-child(3){font-weight:700;color:var(--acc)}
 .st{font-size:13px;color:var(--mute);text-align:right;padding:6px 4px 0}
 .tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.fl{display:flex;gap:6px;margin-left:auto}
+.fl{display:flex;gap:6px}
+#icsm{margin-left:auto}
 .tools button,.lb{font-size:14px;min-height:36px;padding:0 12px;border-radius:10px;background:var(--soft);display:inline-flex;align-items:center;cursor:pointer}
 </style>
 <section class="cal">
@@ -59,7 +60,7 @@ button:disabled{opacity:.5;cursor:default}
   <div class="dw"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
   <div class="dg" id="dg"></div>
   <details class="ms" id="ms"><summary id="msum"></summary><table class="pt"><tbody id="pt"></tbody></table></details>
-  <div class="tools"><button id="icsm">이번달 전체 일정 달력에 추가하기</button><span class="fl"><button id="bk">저장하기</button><label class="lb">불러오기<input type="file" id="rs" accept=".json,application/json" hidden></label></span></div>
+  <div class="tools"><span class="fl"><button id="bk">저장하기</button><label class="lb">불러오기<input type="file" id="rs" accept=".json,application/json" hidden></label></span><button id="icsm">이번달 전체 일정 달력에 추가하기</button></div>
   <div class="st" id="sync">이 브라우저에 자동 저장돼요</div>
 </section>
 
